@@ -1,30 +1,49 @@
 import path from "path";
-import { defineConfig } from 'vite';
-import babel from '@rolldown/plugin-babel';
-import tailwindcss from '@tailwindcss/vite';
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
-import { tanstackRouter } from '@tanstack/router-plugin/vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import { defineConfig, lazyPlugins } from "vite-plus";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  staged: {
+    "*": "vp check --fix",
+  },
+  fmt: {},
+  lint: {
+    plugins: ["react", "typescript", "oxc"],
+    rules: {
+      "react/rules-of-hooks": "error",
+      "vite-plus/prefer-vite-plus-imports": "error",
+    },
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+    jsPlugins: [
+      {
+        name: "vite-plus",
+        specifier: "vite-plus/oxlint-plugin",
+      },
+    ],
+  },
   resolve: {
     alias: {
       "@": path.resolve("./src"),
     },
   },
-  plugins: [
+  plugins: lazyPlugins(() => [
     devtools({
       enhancedLogs: { enabled: true },
       logging: true,
       removeDevtoolsOnBuild: true,
     }),
     tanstackRouter({
-      target: 'react',
+      target: "react",
       autoCodeSplitting: true,
     }),
-    react(),
+    react({ compiler: true }),
     tailwindcss(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
+  ]),
 });

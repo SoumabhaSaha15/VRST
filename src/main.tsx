@@ -1,7 +1,7 @@
-import '@/index.css';
-import { StrictMode } from 'react'
+import "@/index.css";
+import { StrictMode } from "react";
 import { routeTree } from "@/routeTree.gen";
-import { createRoot } from 'react-dom/client';
+import { createRoot } from "react-dom/client";
 import { QueryClient } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/theme-provider";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
@@ -26,6 +26,7 @@ const router = createRouter({
   defaultPreload: "intent",
   defaultPreloadStaleTime: 0,
   scrollRestoration: true,
+  defaultPendingMs: 0,
 });
 
 // Register things for typesafety
@@ -35,15 +36,12 @@ declare module "@tanstack/react-router" {
   }
 }
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <PersistQueryClientProvider
-      client={queryClient}
-      persistOptions={{ persister }}
-    >
+    <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
       <ThemeProvider>
         <RouterProvider router={router} />
       </ThemeProvider>
     </PersistQueryClientProvider>
   </StrictMode>,
-)
+);
