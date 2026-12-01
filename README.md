@@ -13,6 +13,7 @@ A modern, production-ready frontend starter template powered by **Vite**, **Reac
 - 🛠️ **Developer Experience:** Configured path aliases, ESLint, and Prettier integration.
 
 ---
+
 <div align="center">
   <table>
     <thead>

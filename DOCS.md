@@ -1,6 +1,7 @@
 # VRST Starter Template DOCS
 
 ---
+
 ## ⚡ Prerequisite
 
 - **Bundler:** [Vite](https://vitejs.dev/) - Lightning-fast HMR and build speeds
@@ -11,7 +12,9 @@
 - **Package Management:** [PNPM](https://pnpm.io/) - Fast, disk space-efficient package manager
 
 ---
+
 ## Installation
+
 ```bash
   pnpm dlx degit SoumabhaSaha15/VRST app
   cd app
@@ -19,6 +22,7 @@
 ```
 
 ---
+
 ## 📁 Project Structure
 
 ```text

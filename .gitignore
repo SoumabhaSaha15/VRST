@@ -25,3 +25,6 @@ tsconfig.tsbuildinfo
 *.njsproj
 *.sln
 *.sw?
+.agents
+.claude
+.vite-hooks

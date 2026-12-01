@@ -3,50 +3,44 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  LuArrowUpRight,
-  LuTerminal,
-  LuCopy,
-  LuCheck,
-  LuGithub,
-} from "react-icons/lu";
+import { LuArrowUpRight, LuTerminal, LuCopy, LuCheck, LuGithub } from "react-icons/lu";
 
 const stack = [
   {
     name: "Vite",
     description: "Fast frontend tooling",
     href: "https://vite.dev",
-    icon: "vite.svg"
+    icon: "vite.svg",
   },
   {
     name: "React",
     description: "Modern UI development",
     href: "https://react.dev",
-    icon: "react.svg"
+    icon: "react.svg",
   },
   {
     name: "Tailwind CSS",
     description: "CSS provider for your app",
     href: "https://tailwindcss.com/",
-    icon: "tailwind-css.svg"
+    icon: "tailwind-css.svg",
   },
   {
     name: "Base UI",
     description: "Engine behind custom component",
     href: "https://base-ui.com/",
-    icon: "base-ui.svg"
+    icon: "base-ui.svg",
   },
   {
     name: "shadcn/ui",
     description: "Accessible UI components",
     href: "https://ui.shadcn.com",
-    icon: "shadcn.svg"
+    icon: "shadcn.svg",
   },
   {
     name: "TanStack",
     description: "Powerful application primitives",
     href: "https://tanstack.com",
-    icon: "tanstack.svg"
+    icon: "tanstack.svg",
   },
 ];
 
@@ -89,8 +83,8 @@ function RouteComponent() {
             Scaffold react app faster, faster
           </h1>
           <p className="mx-auto max-w-md text-balance text-muted-foreground">
-            A Vite and React starter wired up with TanStack Router and
-            shadcn/ui, so you can skip the setup and start building.
+            A Vite and React starter wired up with TanStack Router and shadcn/ui, so you can skip
+            the setup and start building.
           </p>
         </div>
         {/* the install command is the actual first action, not a generic CTA */}
@@ -108,26 +102,24 @@ function RouteComponent() {
             onClick={handleCopy}
             aria-label="Copy install command"
           >
-            {copied ? (
-              <LuCheck className="size-4 text-primary" />
-            ) : (
-              <LuCopy className="size-4" />
-            )}
+            {copied ? <LuCheck className="size-4 text-primary" /> : <LuCopy className="size-4" />}
           </Button>
         </div>
 
         <div className="mt-6 flex justify-center gap-3">
-          <Button variant="outline"
+          <Button
+            variant="outline"
             onClick={() => {
-              window.open("https://github.com/SoumabhaSaha15/VRST/blob/main/DOCS.md", "_blank")
+              window.open("https://github.com/SoumabhaSaha15/VRST/blob/main/DOCS.md", "_blank");
             }}
           >
             Documentation
             <LuArrowUpRight />
           </Button>
-          <Button variant="ghost"
+          <Button
+            variant="ghost"
             onClick={() => {
-              window.open("https://github.com/SoumabhaSaha15/VRST", "_blank")
+              window.open("https://github.com/SoumabhaSaha15/VRST", "_blank");
             }}
           >
             <LuGithub />
@@ -159,12 +151,8 @@ function RouteComponent() {
                   className="size-full object-contain grayscale transition-[filter] duration-200 group-hover:grayscale-0 rounded-md"
                 />
               </div>
-              <span className="text-sm font-medium text-foreground">
-                {item.name}
-              </span>
-              <span className="text-xs text-muted-foreground">
-                {item.description}
-              </span>
+              <span className="text-sm font-medium text-foreground">{item.name}</span>
+              <span className="text-xs text-muted-foreground">{item.description}</span>
             </a>
           ))}
         </div>

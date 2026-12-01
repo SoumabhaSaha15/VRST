@@ -7,6 +7,7 @@
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "lint": "vp lint",
+    "fmt": "vp fmt",
     "preview": "vp preview",
     "prepare": "vp config"
   },
@@ -35,7 +36,7 @@
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query-devtools": "5.108.4",
-    "@tanstack/router-plugin": "1.169.0",
+    "@tanstack/router-plugin": "1.170.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -46,5 +47,5 @@
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }
